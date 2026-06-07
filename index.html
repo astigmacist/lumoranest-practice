@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumora Nest | Сервис генерации контента</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-shell">
+      <nav class="topbar" aria-label="Основная навигация">
+        <a class="brand" href="#home" aria-label="Lumora Nest сервис генерации контента">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span>
+            <strong>Lumora Nest</strong>
+            <small>Сервис контента</small>
+          </span>
+        </a>
+        <div class="nav-actions">
+          <a href="#generator">Генератор</a>
+          <a href="#positions">Позиции</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-media">
+          <img src="assets/lumora-hero.jpg" alt="Вымышленные продукты Lumora Nest на современном рабочем столе" />
+        </div>
+        <div class="hero-copy">
+          <h1>Lumora Nest</h1>
+          <p>
+            Генератор демо-компании, позиций, промптов для картинок, SEO-полей
+            и английских статей для загрузки на сайт.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#generator">Открыть генератор</a>
+            <button class="button secondary" type="button" data-action="show-random">Сгенерировать случайную позицию</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-strip" aria-label="Правила проекта">
+        <div>
+          <strong>10</strong>
+          <span>вымышленных позиций</span>
+        </div>
+        <div>
+          <strong>2</strong>
+          <span>позиции в день</span>
+        </div>
+        <div>
+          <strong>2500-3500</strong>
+          <span>символов в статье</span>
+        </div>
+        <div>
+          <strong>0</strong>
+          <span>цен и номеров</span>
+        </div>
+      </section>
+
+      <section class="workspace" id="generator">
+        <aside class="control-panel" aria-label="Панель генератора">
+          <div class="panel-heading">
+            <p class="eyebrow">Панель управления</p>
+            <h2>Генерация контента</h2>
+          </div>
+
+          <div class="control-group">
+            <button class="control-button" type="button" data-action="show-company">
+              <span>Сгенерировать компанию</span>
+              <small>Название, сфера, концепция, логотип</small>
+            </button>
+            <button class="control-button" type="button" data-action="show-daily-plan">
+              <span>Сгенерировать план</span>
+              <small>По 2 позиции на каждый день</small>
+            </button>
+            <button class="control-button" type="button" data-action="show-all">
+              <span>Сгенерировать все позиции</span>
+              <small>Полный пакет для загрузки</small>
+            </button>
+          </div>
+
+          <div class="day-picker" aria-label="Генерация по дням">
+            <h3>Генерация по дням</h3>
+            <div class="day-grid">
+              <button type="button" data-day="1">День 1</button>
+              <button type="button" data-day="2">День 2</button>
+              <button type="button" data-day="3">День 3</button>
+              <button type="button" data-day="4">День 4</button>
+              <button type="button" data-day="5">День 5</button>
+            </div>
+          </div>
+
+          <div class="rule-list">
+            <h3>Правила задания</h3>
+            <p>Без реальных брендов, цен, номеров и копий из интернета. Статьи и промпты генерируются на английском. В конце каждой статьи стоит домен.</p>
+          </div>
+        </aside>
+
+        <section class="output-panel" aria-live="polite">
+          <div class="output-toolbar">
+            <div>
+              <p class="eyebrow">Результат генерации</p>
+              <h2 id="output-title">Ожидает запроса</h2>
+            </div>
+            <button class="icon-button" type="button" data-action="copy-output" title="Скопировать текущий результат" aria-label="Скопировать текущий результат">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 8h10v12H8z"></path>
+                <path d="M6 16H4V4h12v2"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="output" class="output-content"></div>
+        </section>
+      </section>
+
+      <section class="positions-band" id="positions">
+        <div class="section-heading">
+          <p class="eyebrow">Выбор позиции</p>
+          <h2>Нажмите на позицию, чтобы сгенерировать полный пакет</h2>
+        </div>
+        <div id="position-grid" class="position-grid"></div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Скопировано</div>
+    <script src="app.js?v=20260606-3"></script>
+  </body>
+</html>
