@@ -22,6 +22,9 @@ const escapeHtml = (value) =>
 
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const imagePathForPosition = (number) =>
+  `assets/positions/position-${String(number).padStart(2, "0")}.${number <= 2 ? "jpg" : "webp"}`;
+
 const getField = (source, label) => {
   const pattern = new RegExp(`\\*\\*${escapeRegExp(label)}:\\*\\*\\s*([^\\n]+)`);
   const match = source.match(pattern);
@@ -65,6 +68,7 @@ function parseContent(markdown) {
       language: getField(block, "Language suggestion"),
       article,
       characterCount: article.length,
+      image: imagePathForPosition(index + 1),
     };
   });
 
@@ -161,6 +165,7 @@ function positionText(position) {
   return [
     `Позиция ${position.number}`,
     `Название позиции на английском: ${position.title}`,
+    `Сгенерированное изображение: ${position.image}`,
     `Промпт для генерации картинки на английском: ${position.prompt}`,
     `SEO title: ${position.seoTitle}`,
     `SEO description: ${position.seoDescription}`,
@@ -173,6 +178,14 @@ function positionText(position) {
 
 function positionTemplate(position) {
   return `
+    <article class="generated-image">
+      <img src="${escapeHtml(position.image)}" alt="${escapeHtml(position.title)}" loading="lazy">
+      <div>
+        <h3>Сгенерированное изображение</h3>
+        <p>${escapeHtml(position.image)}</p>
+        <button class="copy-field" type="button" data-copy="${escapeHtml(position.image)}">Копировать путь</button>
+      </div>
+    </article>
     <div class="position-output">
       ${fieldTemplate("Название позиции на английском", position.title)}
       ${fieldTemplate("Рубрика", position.category)}
@@ -252,6 +265,7 @@ function renderPositionGrid() {
     .map(
       (position) => `
         <button class="position-card" type="button" data-position="${position.number}">
+          <img src="${escapeHtml(position.image)}" alt="${escapeHtml(position.title)}" loading="lazy">
           <small>Позиция ${position.number}</small>
           <strong>${escapeHtml(position.title)}</strong>
           <span>${escapeHtml(position.category)}</span>
